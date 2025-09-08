@@ -27,6 +27,7 @@ export const crearProducto = async (productoNuevo) => {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "x-token": JSON.parse(sessionStorage.getItem('userKey')).token
       },
       body: JSON.stringify(productoNuevo),
     });

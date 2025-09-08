@@ -56,11 +56,19 @@ const FormularioProducto = ({
         });
         //limpiar el formulario
         reset();
+      } else if (respuesta.status === 400) {
+        const datosError = await respuesta.json();
+        console.log(datosError[0].msg);
+        Swal.fire({
+          title: "Ocurrio un error",
+          text: `El producto ${producto.nombreProducto} no pudo ser creado. ${datosError[0].msg}`,
+          icon: "error",
+        });
       } else {
         Swal.fire({
           title: "Ocurrio un error",
           text: `El producto ${producto.nombreProducto} no pudo ser creado. Intente nuevamente en unos minutos.`,
-          icon: "Error",
+          icon: "error",
         });
       }
     } else {
