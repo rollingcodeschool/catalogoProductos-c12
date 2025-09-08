@@ -22,6 +22,10 @@ useEffect(()=>{
   localStorage.setItem('productos-cafe', JSON.stringify(productos))
 },[productos])
 
+useEffect(()=>{
+  sessionStorage.setItem('userKey', JSON.stringify(usuarioLogueado))
+},[usuarioLogueado])
+
 const cargarProducto = (productoNuevo)=>{
   //el producto nuevo debe tener un id unico
   productoNuevo.id = uuidv4();
