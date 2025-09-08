@@ -17,7 +17,7 @@ const usuarioSessionStorage = JSON.parse(sessionStorage.getItem('userKey')) || {
 const productosLocalStorage = JSON.parse(localStorage.getItem('productos-cafe')) || []
 const [usuarioLogueado, setUsuarioLogueado] = useState(usuarioSessionStorage)
 const [productos, setProductos] = useState(productosLocalStorage)
-
+// todo: quitar este useEffect
 useEffect(()=>{
   localStorage.setItem('productos-cafe', JSON.stringify(productos))
 },[productos])
