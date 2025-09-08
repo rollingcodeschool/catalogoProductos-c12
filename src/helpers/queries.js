@@ -41,6 +41,9 @@ export const borrarProducto = async (id) => {
   try {
     const respuesta = await fetch(urlProductos + `/${id}`, {
       method: "DELETE",
+      headers: {
+        "x-token": JSON.parse(sessionStorage.getItem('userKey')).token
+      },
     });
     return respuesta;
   } catch (error) {
@@ -54,6 +57,7 @@ export const editarProducto = async (productoEditado, id) => {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
+        "x-token": JSON.parse(sessionStorage.getItem('userKey')).token
       },
       body: JSON.stringify(productoEditado),
     });
