@@ -6,10 +6,8 @@ const Menu = ({usuarioLogueado, setUsuarioLogueado}) => {
   const navegacion = useNavigate()
 
   const logout = ()=>{
-    //cambiar el estado del state a false
-    setUsuarioLogueado(false)
-   //borrar el sesion storage
-   sessionStorage.removeItem('userKey')
+    //cambiar el estado del state 
+   setUsuarioLogueado({})
    navegacion('/')
   }
 
@@ -30,7 +28,7 @@ const Menu = ({usuarioLogueado, setUsuarioLogueado}) => {
           <Nav className="ms-auto">
             <NavLink className='nav-link' to={'/'}>Inicio</NavLink>
             {
-              usuarioLogueado ? <>
+              usuarioLogueado.token ? <>
                 <NavLink className='nav-link' to={'/administrador'}>Administrador</NavLink>
                 <Button className="nav-link" onClick={logout}>Logout</Button>
               </>: <NavLink className="nav-link" to={'/login'} >
