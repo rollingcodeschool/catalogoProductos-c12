@@ -3,6 +3,7 @@ import ItemProducto from "./producto/ItemProducto";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { listarProductos } from "../../helpers/queries";
+import Swal from "sweetalert2";
 
 const Administrador = () => {
   const [listaProductos, setListaProductos] = useState([]);
@@ -13,12 +14,15 @@ const Administrador = () => {
 
   const obtenerProductos = async () => {
     const respuesta = await listarProductos();
-    console.log(respuesta);
-    if(respuesta.status === 200){
-      const datos = await respuesta.json()
-      setListaProductos(datos)
-    }else{
-      console.log('Ocurrio un error al obtener los productos')
+    if (respuesta.status === 200) {
+      const datos = await respuesta.json();
+      setListaProductos(datos);
+    } else {
+      Swal.fire({
+        title: "Error",
+        text: "Ocurrio un error al obtener la lista de productos",
+        icon: "error",
+      });
     }
   };
 

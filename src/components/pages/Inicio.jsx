@@ -2,32 +2,38 @@ import { Container, Row, Form } from "react-bootstrap";
 import CardProducto from "./producto/CardProducto";
 import { useEffect, useState } from "react";
 import { listarProductos } from "../../helpers/queries";
+import Swal from "sweetalert2";
 
 const Inicio = () => {
   const [terminoBusqueda, setTerminoBusqueda] = useState("");
-  const [productos, setProductos] = useState([]); 
+  const [productos, setProductos] = useState([]);
 
-   useEffect(() => {
-      obtenerProductos();
-    }, []);
-  
-    const obtenerProductos = async () => {
-      const respuesta = await listarProductos();
-      console.log(respuesta);
-      if(respuesta.status === 200){
-        const datos = await respuesta.json()
-        setProductos(datos)
-      }else{
-        console.log('Ocurrio un error al obtener los productos')
-      }
-    };
+  useEffect(() => {
+    obtenerProductos();
+  }, []);
+
+  const obtenerProductos = async () => {
+    const respuesta = await listarProductos();
+    if (respuesta.status === 200) {
+      const datos = await respuesta.json();
+      setProductos(datos);
+    } else {
+      Swal.fire({
+        title: "Error",
+        text: "Ocurrio un error al obtener la lista de productos",
+        icon: "error",
+      });
+    }
+  };
 
   const handleInputChange = (e) => {
     setTerminoBusqueda(e.target.value);
   };
 
-  const productosFiltrados = productos.filter((producto) => 
-    producto.nombreProducto.toLowerCase().includes(terminoBusqueda.toLowerCase())
+  const productosFiltrados = productos.filter((producto) =>
+    producto.nombreProducto
+      .toLowerCase()
+      .includes(terminoBusqueda.toLowerCase())
   );
 
   return (
@@ -52,14 +58,16 @@ const Inicio = () => {
           </Form.Group>
         </Form>
         <Row>
-          {productosFiltrados.length > 0
-            ? productosFiltrados.map((producto) => (
-                <CardProducto
-                  key={producto._id}
-                  producto={producto}
-                ></CardProducto>
-              ))
-            : <p>No hay productos disponibles</p>}
+          {productosFiltrados.length > 0 ? (
+            productosFiltrados.map((producto) => (
+              <CardProducto
+                key={producto._id}
+                producto={producto}
+              ></CardProducto>
+            ))
+          ) : (
+            <p>No hay productos disponibles</p>
+          )}
         </Row>
       </Container>
     </section>
