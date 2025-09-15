@@ -1,7 +1,6 @@
-import { Button, Table } from "react-bootstrap";
+import { Table } from "react-bootstrap";
 import ItemProducto from "./producto/ItemProducto";
 import { Link } from "react-router";
-import { productosPrueba } from "../../data/productosPrueba";
 import { useEffect, useState } from "react";
 import { listarProductos } from "../../helpers/queries";
 

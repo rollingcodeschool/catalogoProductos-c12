@@ -71,7 +71,7 @@ return (
               <ProtectorRutas usuarioLogueado={usuarioLogueado}>
               </ProtectorRutas>
               }>
-                <Route index element={<Administrador setProductos={setProductos} productos={productos} borrarProducto={borrarProducto}></Administrador>}></Route>
+                <Route index element={<Administrador></Administrador>}></Route>
                 <Route path="crear" element={<FormularioProducto titulo={'Crear producto'} cargarProducto={cargarProducto}></FormularioProducto>}></Route>
                 <Route path="editar/:id" element={<FormularioProducto titulo={'Editar producto'} buscarProducto={buscarProducto} modificarProducto={modificarProducto}></FormularioProducto>}></Route>
             </Route>
