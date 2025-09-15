@@ -3,7 +3,6 @@ import Administrador from "./components/pages/Administrador";
 import DetalleProducto from "./components/pages/DetalleProducto";
 import Error404 from "./components/pages/Error404";
 import Inicio from "./components/pages/Inicio";
-import CardProducto from "./components/pages/producto/CardProducto";
 import FormularioProducto from "./components/pages/producto/FormularioProducto";
 import Footer from "./components/shared/Footer";
 import Menu from "./components/shared/Menu";
@@ -17,7 +16,6 @@ const usuarioSessionStorage = JSON.parse(sessionStorage.getItem('userKey')) || {
 const productosLocalStorage = JSON.parse(localStorage.getItem('productos-cafe')) || []
 const [usuarioLogueado, setUsuarioLogueado] = useState(usuarioSessionStorage)
 const [productos, setProductos] = useState(productosLocalStorage)
-// todo: quitar este useEffect
 useEffect(()=>{
   localStorage.setItem('productos-cafe', JSON.stringify(productos))
 },[productos])
@@ -66,8 +64,8 @@ return (
         <Menu usuarioLogueado={usuarioLogueado} setUsuarioLogueado={setUsuarioLogueado}></Menu>
         <main>
           <Routes>
-            <Route path="/" element={<Inicio productos={productos}></Inicio>}></Route>
-            <Route path="/detalle/:id" element={<DetalleProducto buscarProducto={buscarProducto}/>}></Route>
+            <Route path="/" element={<Inicio></Inicio>}></Route>
+            <Route path="/detalle/:id" element={<DetalleProducto></DetalleProducto>}></Route>
             <Route path="/login" element={<Login setUsuarioLogueado={setUsuarioLogueado}></Login>}></Route>
             <Route path="/administrador" element={
               <ProtectorRutas usuarioLogueado={usuarioLogueado}>

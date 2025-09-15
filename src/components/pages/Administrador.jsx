@@ -5,7 +5,7 @@ import { productosPrueba } from "../../data/productosPrueba";
 import { useEffect, useState } from "react";
 import { listarProductos } from "../../helpers/queries";
 
-const Administrador = ({ setProductos, productos, borrarProducto }) => {
+const Administrador = () => {
   const [listaProductos, setListaProductos] = useState([]);
 
   useEffect(() => {
@@ -23,11 +23,6 @@ const Administrador = ({ setProductos, productos, borrarProducto }) => {
     }
   };
 
-  const cargarProductosPrueba = () => {
-    //traer datos de prueba y cargarlo en el state
-    setProductos(productosPrueba);
-  };
-
   return (
     <section className="container mainSection">
       <div className="d-flex justify-content-between align-items-center mt-5">
@@ -36,13 +31,6 @@ const Administrador = ({ setProductos, productos, borrarProducto }) => {
           <Link className="btn btn-primary me-2" to={"/administrador/crear"}>
             <i className="bi bi-file-earmark-plus"></i>
           </Link>
-          <Button
-            variant="info"
-            className="text-light disabled"
-            onClick={cargarProductosPrueba}
-          >
-            <i className="bi bi-database-fill-up"></i>
-          </Button>
         </div>
       </div>
       <hr />
