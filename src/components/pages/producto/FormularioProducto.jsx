@@ -9,7 +9,7 @@ import {
   obtenerProducto,
 } from "../../../helpers/queries";
 
-const FormularioProducto = ({titulo}) => {
+const FormularioProducto = ({ titulo }) => {
   const {
     register,
     handleSubmit,
