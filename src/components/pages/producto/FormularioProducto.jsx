@@ -8,12 +8,8 @@ import {
   editarProducto,
   obtenerProducto,
 } from "../../../helpers/queries";
-const FormularioProducto = ({
-  titulo,
-  cargarProducto,
-  buscarProducto,
-  modificarProducto,
-}) => {
+
+const FormularioProducto = ({titulo}) => {
   const {
     register,
     handleSubmit,

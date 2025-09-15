@@ -72,8 +72,8 @@ return (
               </ProtectorRutas>
               }>
                 <Route index element={<Administrador></Administrador>}></Route>
-                <Route path="crear" element={<FormularioProducto titulo={'Crear producto'} cargarProducto={cargarProducto}></FormularioProducto>}></Route>
-                <Route path="editar/:id" element={<FormularioProducto titulo={'Editar producto'} buscarProducto={buscarProducto} modificarProducto={modificarProducto}></FormularioProducto>}></Route>
+                <Route path="crear" element={<FormularioProducto titulo={'Crear producto'}></FormularioProducto>}></Route>
+                <Route path="editar/:id" element={<FormularioProducto titulo={'Editar producto'}></FormularioProducto>}></Route>
             </Route>
             <Route path="*" element={<Error404></Error404> }></Route>
           </Routes>
