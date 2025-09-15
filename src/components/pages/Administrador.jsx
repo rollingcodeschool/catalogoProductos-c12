@@ -1,11 +1,11 @@
-import { Button, Table } from "react-bootstrap";
+import { Table } from "react-bootstrap";
 import ItemProducto from "./producto/ItemProducto";
 import { Link } from "react-router";
-import { productosPrueba } from "../../data/productosPrueba";
 import { useEffect, useState } from "react";
 import { listarProductos } from "../../helpers/queries";
+import Swal from "sweetalert2";
 
-const Administrador = ({ setProductos, productos, borrarProducto }) => {
+const Administrador = () => {
   const [listaProductos, setListaProductos] = useState([]);
 
   useEffect(() => {
@@ -14,18 +14,16 @@ const Administrador = ({ setProductos, productos, borrarProducto }) => {
 
   const obtenerProductos = async () => {
     const respuesta = await listarProductos();
-    console.log(respuesta);
-    if(respuesta.status === 200){
-      const datos = await respuesta.json()
-      setListaProductos(datos)
-    }else{
-      console.log('Ocurrio un error al obtener los productos')
+    if (respuesta.status === 200) {
+      const datos = await respuesta.json();
+      setListaProductos(datos);
+    } else {
+      Swal.fire({
+        title: "Error",
+        text: "Ocurrio un error al obtener la lista de productos",
+        icon: "error",
+      });
     }
-  };
-
-  const cargarProductosPrueba = () => {
-    //traer datos de prueba y cargarlo en el state
-    setProductos(productosPrueba);
   };
 
   return (
@@ -36,13 +34,6 @@ const Administrador = ({ setProductos, productos, borrarProducto }) => {
           <Link className="btn btn-primary me-2" to={"/administrador/crear"}>
             <i className="bi bi-file-earmark-plus"></i>
           </Link>
-          <Button
-            variant="info"
-            className="text-light disabled"
-            onClick={cargarProductosPrueba}
-          >
-            <i className="bi bi-database-fill-up"></i>
-          </Button>
         </div>
       </div>
       <hr />

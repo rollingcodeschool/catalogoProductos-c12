@@ -8,12 +8,8 @@ import {
   editarProducto,
   obtenerProducto,
 } from "../../../helpers/queries";
-const FormularioProducto = ({
-  titulo,
-  cargarProducto,
-  buscarProducto,
-  modificarProducto,
-}) => {
+
+const FormularioProducto = ({ titulo }) => {
   const {
     register,
     handleSubmit,
@@ -58,7 +54,6 @@ const FormularioProducto = ({
         reset();
       } else if (respuesta.status === 400) {
         const datosError = await respuesta.json();
-        console.log(datosError[0].msg);
         Swal.fire({
           title: "Ocurrio un error",
           text: `El producto ${producto.nombreProducto} no pudo ser creado. ${datosError[0].msg}`,
