@@ -2,26 +2,29 @@ import { Button, Table } from "react-bootstrap";
 import ItemProducto from "./producto/ItemProducto";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
-import { listarProductos, listarProductosPaginados } from "../../helpers/queries";
+import {
+  listarProductos,
+  listarProductosPaginados,
+} from "../../helpers/queries";
 import Swal from "sweetalert2";
 
 const Administrador = () => {
   const [listaProductos, setListaProductos] = useState([]);
-  const [page, setPage] = useState(1)
-  const [limit, setLimit] = useState(10)
-  const [totalPage, setTotalPage] = useState(1)
- 
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const [totalPage, setTotalPage] = useState(1);
+
   useEffect(() => {
     obtenerProductos();
   }, [page]);
 
   const obtenerProductos = async () => {
-    const respuesta = await listarProductosPaginados(page,limit);
+    const respuesta = await listarProductosPaginados(page, limit);
     if (respuesta.status === 200) {
       const datos = await respuesta.json();
-      console.log(datos)
+      console.log(datos);
       setListaProductos(datos.productos);
-      setTotalPage(datos.totalPaginas)
+      setTotalPage(datos.totalPaginas);
     } else {
       Swal.fire({
         title: "Error",
@@ -58,17 +61,31 @@ const Administrador = () => {
             <ItemProducto
               key={producto._id}
               producto={producto}
-              fila={indice + 1}
+              fila={(page - 1) * limit + indice + 1}
               setListaProductos={setListaProductos}
             ></ItemProducto>
           ))}
+          {/* (page -1) * limit + indice + 1  */}
+          {/* (2 -1) * 10 + 0 + 1  */}
         </tbody>
       </Table>
       {/* componente de paginacion */}
       <div className="d-flex justify-content-center align-items-center mb-4">
-          <Button variant="secondary" onClick={()=> setPage(prev => Math.max(prev - 1, 1))}>Anterior</Button>
-          <span className="mx-3">Página {page} de {totalPage}</span>
-          <Button variant="secondary" onClick={()=> setPage(prev => Math.min(prev + 1, totalPage))}>Siguiente</Button>
+        <Button
+          variant="secondary"
+          onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+        >
+          Anterior
+        </Button>
+        <span className="mx-3">
+          Página {page} de {totalPage}
+        </span>
+        <Button
+          variant="secondary"
+          onClick={() => setPage((prev) => Math.min(prev + 1, totalPage))}
+        >
+          Siguiente
+        </Button>
       </div>
     </section>
   );
