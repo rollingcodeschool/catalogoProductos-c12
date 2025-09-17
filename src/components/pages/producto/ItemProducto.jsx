@@ -1,9 +1,9 @@
 import { Button } from "react-bootstrap";
 import { Link } from "react-router";
 import Swal from "sweetalert2";
-import { borrarProducto, listarProductos } from "../../../helpers/queries";
+import { borrarProducto, listarProductos, listarProductosPaginados } from "../../../helpers/queries";
 
-const ItemProducto = ({ producto, fila , setListaProductos}) => {
+const ItemProducto = ({ producto, fila , setListaProductos, page, limit}) => {
   const eliminarProducto = () => {
     Swal.fire({
       title: "¿Estas seguro de eliminar?",
@@ -20,10 +20,10 @@ const ItemProducto = ({ producto, fila , setListaProductos}) => {
         const respuesta = await borrarProducto(producto._id);
         if (respuesta.status === 200) {
           //todo actualizar la tabla de productos
-          const productosAPI = await listarProductos()
+          const productosAPI = await listarProductosPaginados(page, limit)
           if(productosAPI.status === 200){
             const datos = await productosAPI.json()
-            setListaProductos(datos)
+            setListaProductos(datos.productos)
           }
           Swal.fire({
             title: "Producto eliminado",

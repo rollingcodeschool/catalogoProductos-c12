@@ -63,6 +63,8 @@ const Administrador = () => {
               producto={producto}
               fila={(page - 1) * limit + indice + 1}
               setListaProductos={setListaProductos}
+              page={page}
+              limit={limit}
             ></ItemProducto>
           ))}
           {/* (page -1) * limit + indice + 1  */}
