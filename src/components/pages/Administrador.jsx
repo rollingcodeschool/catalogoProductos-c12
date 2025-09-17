@@ -1,22 +1,28 @@
-import { Table } from "react-bootstrap";
+import { Button, Table } from "react-bootstrap";
 import ItemProducto from "./producto/ItemProducto";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
-import { listarProductos } from "../../helpers/queries";
+import { listarProductos, listarProductosPaginados } from "../../helpers/queries";
 import Swal from "sweetalert2";
 
 const Administrador = () => {
   const [listaProductos, setListaProductos] = useState([]);
-
+  const [page, setPage] = useState(1)
+  const [limit, setLimit] = useState(10)
+  const [totalPage, setTotalPage] = useState(1)
+ 
+ 
   useEffect(() => {
     obtenerProductos();
   }, []);
 
   const obtenerProductos = async () => {
-    const respuesta = await listarProductos();
+    const respuesta = await listarProductosPaginados(page,limit);
     if (respuesta.status === 200) {
       const datos = await respuesta.json();
-      setListaProductos(datos);
+      console.log(datos)
+      setListaProductos(datos.productos);
+      setTotalPage(datos.totalPaginas)
     } else {
       Swal.fire({
         title: "Error",
@@ -59,6 +65,13 @@ const Administrador = () => {
           ))}
         </tbody>
       </Table>
+      {/* componente de paginacion */}
+      <div className="d-flex justify-content-center">
+          <Button variant="secondary">Anterior</Button>
+          <Button variant="">1</Button>
+          
+          <Button variant="secondary">Siguiente</Button>
+      </div>
     </section>
   );
 };

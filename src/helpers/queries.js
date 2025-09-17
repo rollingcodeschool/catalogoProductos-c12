@@ -27,7 +27,7 @@ export const crearProducto = async (productoNuevo) => {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-token": JSON.parse(sessionStorage.getItem('userKey')).token
+        "x-token": JSON.parse(sessionStorage.getItem("userKey")).token,
       },
       body: JSON.stringify(productoNuevo),
     });
@@ -42,7 +42,7 @@ export const borrarProducto = async (id) => {
     const respuesta = await fetch(urlProductos + `/${id}`, {
       method: "DELETE",
       headers: {
-        "x-token": JSON.parse(sessionStorage.getItem('userKey')).token
+        "x-token": JSON.parse(sessionStorage.getItem("userKey")).token,
       },
     });
     return respuesta;
@@ -57,7 +57,7 @@ export const editarProducto = async (productoEditado, id) => {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        "x-token": JSON.parse(sessionStorage.getItem('userKey')).token
+        "x-token": JSON.parse(sessionStorage.getItem("userKey")).token,
       },
       body: JSON.stringify(productoEditado),
     });
@@ -78,6 +78,16 @@ export const login = async (usuario) => {
       },
       body: JSON.stringify(usuario),
     });
+    return respuesta;
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+};
+
+export const listarProductosPaginados = async (pagina = 1, limite = 10) => {
+  try {
+    const respuesta = await fetch(`${urlProductos}/paginacion?pagina=${pagina}&limite=${limite}`);
     return respuesta;
   } catch (error) {
     console.error(error);
