@@ -11,10 +11,9 @@ const Administrador = () => {
   const [limit, setLimit] = useState(10)
   const [totalPage, setTotalPage] = useState(1)
  
- 
   useEffect(() => {
     obtenerProductos();
-  }, []);
+  }, [page]);
 
   const obtenerProductos = async () => {
     const respuesta = await listarProductosPaginados(page,limit);
@@ -66,11 +65,10 @@ const Administrador = () => {
         </tbody>
       </Table>
       {/* componente de paginacion */}
-      <div className="d-flex justify-content-center">
-          <Button variant="secondary">Anterior</Button>
-          <Button variant="">1</Button>
-          
-          <Button variant="secondary">Siguiente</Button>
+      <div className="d-flex justify-content-center align-items-center mb-4">
+          <Button variant="secondary" onClick={()=> setPage(prev => Math.max(prev - 1, 1))}>Anterior</Button>
+          <span className="mx-3">Página {page} de {totalPage}</span>
+          <Button variant="secondary" onClick={()=> setPage(prev => Math.min(prev + 1, totalPage))}>Siguiente</Button>
       </div>
     </section>
   );
