@@ -46,8 +46,14 @@ const FormularioProducto = ({ titulo }) => {
 
   const onSubmit = async (producto) => {
     //si estoy creando
+    console.log(producto)
+    const productoForm ={
+      ...producto,
+      imagen: producto.imagen[0]
+    }
+    console.log(productoForm)
     if (titulo === "Crear producto") {
-      const respuesta = await crearProducto(producto);
+      const respuesta = await crearProducto(productoForm);
       if (respuesta.status === 201) {
         Swal.fire({
           title: "Creaste un producto",
@@ -72,7 +78,7 @@ const FormularioProducto = ({ titulo }) => {
       }
     } else {
       //aqui agrego la logica de editar
-      const respuesta = await editarProducto(producto, id);
+      const respuesta = await editarProducto(productoForm, id);
       if (respuesta.status === 200) {
         Swal.fire({
           title: "Editaste un producto",
