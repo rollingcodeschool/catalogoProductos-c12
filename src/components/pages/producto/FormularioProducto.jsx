@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Form, Button } from "react-bootstrap";
 import { useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router";
@@ -8,6 +8,7 @@ import {
   editarProducto,
   obtenerProducto,
 } from "../../../helpers/queries";
+import "./FormularioProducto.css";
 
 const FormularioProducto = ({ titulo }) => {
   const {
@@ -15,10 +16,13 @@ const FormularioProducto = ({ titulo }) => {
     handleSubmit,
     reset,
     setValue,
+    resetField,
     formState: { errors },
   } = useForm();
   const { id } = useParams();
   const navegacion = useNavigate();
+  const [imagenActual, setImagenActual] = useState("");
+  const [preview, setPreview] = useState("");
 
   useEffect(() => {
     if (titulo === "Editar producto") {
@@ -33,10 +37,10 @@ const FormularioProducto = ({ titulo }) => {
       //dibujar los datos del producto en el formulario
       setValue("nombreProducto", productoEditar.nombreProducto);
       setValue("precio", productoEditar.precio);
-      setValue("imagen", productoEditar.imagen);
       setValue("descripcion_breve", productoEditar.descripcion_breve);
       setValue("descripcion_amplia", productoEditar.descripcion_amplia);
       setValue("categoria", productoEditar.categoria);
+      setImagenActual(productoEditar.imagen);
     }
   };
 
@@ -137,18 +141,50 @@ const FormularioProducto = ({ titulo }) => {
         <Form.Group className="mb-3" controlId="formImagen">
           <Form.Label>Imagen URL*</Form.Label>
           <Form.Control
-            type="text"
-            placeholder="Ej: https://www.pexels.com/es-es/vans-en-blanco-y-negro-fuera-de-la-decoracion-para-colgar-en-la-pared-1230679/"
+            type="file"
+            accept="image/*"
             {...register("imagen", {
-              required: "La url de la imagen es un dato obligatorio",
-              pattern: {
-                value:
-                  /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?(\.(jpg|jpeg|png|webp))$/,
-                message:
-                  "La imagen debe ser una url de imagen valida terminada en (jpg|jpeg|png|webp)",
+              required:
+                titulo === "Crear producto"
+                  ? "La imagen es obligatoria"
+                  : false,
+              validate: {
+                fileSize: (files) =>
+                  !files[0] ||
+                  files[0].size <= 2 * 1024 * 1024 ||
+                  "La imagen no debe superar los 2MB.",
               },
             })}
+            onChange={(e) => {
+              const file = e.target.files[0];
+              if (file) {
+                setPreview(URL.createObjectURL(file)); //crea una URL temporal en el navegador
+              } else {
+                setPreview("");
+              }
+            }}
           />
+          {(preview || imagenActual) && (
+            <div className="mb-2 position-relative d-inline-block mt-3">
+              <img
+                className="rounded-3 img-preview"
+                src={preview || imagenActual}
+                alt="Imagen"
+              />
+              <Button
+                variant="light"
+                size="sm"
+                className="p-0 d-flex align-items-center justify-content-center shadow btn-img-preview"
+                onClick={() => {
+                  setPreview("");
+                  setImagenActual("");
+                  resetField("imagen");
+                }}
+              >
+                <i className="bi bi-x fs-5 text-danger"></i>
+              </Button>
+            </div>
+          )}
           <Form.Text className="text-danger">
             {errors.imagen?.message}
           </Form.Text>
