@@ -34,7 +34,6 @@ export const crearProducto = async (productoNuevo) => {
     const respuesta = await fetch(urlProductos, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
         "x-token": JSON.parse(sessionStorage.getItem("userKey")).token,
       },
       body: datosFormulario,
@@ -62,21 +61,17 @@ export const borrarProducto = async (id) => {
 export const editarProducto = async (productoEditado, id) => {
   try {
     const datosFormulario = new FormData();
-    datosFormulario.append('nombreProducto', productoNuevo.nombreProducto)
-    datosFormulario.append('precio', productoNuevo.precio)
-    datosFormulario.append('categoria', productoNuevo.categoria)
-    datosFormulario.append('descripcion_breve', productoNuevo.descripcion_breve)
-    datosFormulario.append('descripcion_amplia', productoNuevo.descripcion_amplia)
+    datosFormulario.append('nombreProducto', productoEditado.nombreProducto)
+    datosFormulario.append('precio', productoEditado.precio)
+    datosFormulario.append('categoria', productoEditado.categoria)
+    datosFormulario.append('descripcion_breve', productoEditado.descripcion_breve)
+    datosFormulario.append('descripcion_amplia', productoEditado.descripcion_amplia)
     if(productoEditado.imagen instanceof File){
       datosFormulario.append('imagen', productoEditado.imagen)
     }
-   
-    datosFormulario.append('imagen', productoNuevo.imagen)
-
     const respuesta = await fetch(urlProductos + `/${id}`, {
       method: "PUT",
       headers: {
-        "Content-Type": "application/json",
         "x-token": JSON.parse(sessionStorage.getItem("userKey")).token,
       },
       body: datosFormulario,

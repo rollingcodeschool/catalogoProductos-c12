@@ -62,6 +62,7 @@ const FormularioProducto = ({ titulo }) => {
         });
         //limpiar el formulario
         reset();
+        setPreview('');
       } else if (respuesta.status === 400) {
         const datosError = await respuesta.json();
         Swal.fire({
